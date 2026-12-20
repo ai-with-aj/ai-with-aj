@@ -1,0 +1,35 @@
+{
+  "titleAr": "سكلات Claude",
+  "introAr": "نزّل السكل وارفعه في حسابك على Claude، وبعدها يشتغل معاك مباشرة.",
+  "desktopNoteAr": "الأسهل تفتح هالصفحة من الكمبيوتر: اكتب الرابط ai-with-aj.vercel.app/skills في المتصفح.",
+  "stepsTitleAr": "طريقة الإضافة في Claude",
+  "stepsAr": [
+    "نزّل ملف الـ zip من الزر تحت. لا تفك الضغط.",
+    "افتح claude.ai/plugins (أو اضغط Plugins في القائمة الجانبية).",
+    "اضغط Add ثم Upload plugin.",
+    "اختار ملف الـ zip اللي نزلته. يطلع لك تحت Your plugins.",
+    "في أي محادثة اكتب / واختار السكل، أو اطلب الشغل عادي وClaude يستخدمه."
+  ],
+  "skills": [
+    {
+      "id": "majed-video",
+      "nameEn": "Majed Video",
+      "nameAr": "مونتاج الفيديو بالعربي",
+      "descriptionAr": "حزمة سكلات لمونتاج الريلز بالعربي: فيديو كلام للكاميرا، ريل مراجعة منتج، موشن قرافيكس، بودكاست، مونتاج على الإيقاع، وكفرات وثمبنيلات.",
+      "version": "6.8.1",
+      "size": "22.6 MB",
+      "credit": "Majed Alzaabi · MIT",
+      "download": "https://drive.google.com/uc?export=download&id=1gVQ91TTULp-rkioACONAUWeAE-s0fLRz"
+    },
+    {
+      "id": "impeccable",
+      "nameEn": "Impeccable",
+      "nameAr": "تصميم المواقع والواجهات",
+      "descriptionAr": "يخلي Claude يصمم ويراجع ويلمّع المواقع وصفحات الهبوط والداشبورد بمستوى احترافي بدل الشكل العادي.",
+      "version": "4.13.8",
+      "size": "0.9 MB",
+      "credit": "pbakaus · Apache 2.0",
+      "download": "/skills/impeccable.zip"
+    }
+  ]
+}
