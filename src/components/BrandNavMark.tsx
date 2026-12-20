@@ -36,7 +36,7 @@ export default function BrandNavMark({ course, compact = false, className }: Bra
       rel="noopener noreferrer"
       className={cn(
         "group grid max-w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center",
-        compact ? "w-[min(56vw,420px)] sm:w-[min(64vw,560px)]" : "w-[min(78vw,640px)]",
+        compact ? "w-[min(44vw,420px)] sm:w-[min(56vw,520px)]" : "w-[min(78vw,640px)]",
         className
       )}
       aria-label={`Open ${GLOBAL.brand.handle} on Instagram`}

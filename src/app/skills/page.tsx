@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function SkillsPage() {
   return (
     <>
-      <HubNav />
+      <HubNav active="skills" />
       <main className="relative mx-auto w-full max-w-5xl px-5 pb-20 pt-24 sm:px-8 sm:pt-28">
         <p
           className="font-mono text-xs uppercase tracking-[0.16em]"
