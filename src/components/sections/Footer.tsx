@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { GLOBAL } from "@/lib/site";
 
 export default function Footer() {
@@ -112,13 +113,22 @@ export default function Footer() {
             </span>
           </p>
 
-          <span
-            className="font-mono text-[10px] tracking-[0.22em] uppercase"
-            style={{ color: "var(--fg-muted)" }}
-            dir="ltr"
-          >
-            © {year}
-          </span>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/abdullatif-algharaballi"
+              className="text-sm transition-colors hover:text-[color:var(--fg)]"
+              style={{ color: "var(--fg-muted)" }}
+            >
+              م. عبداللطيف الغربللي
+            </Link>
+            <span
+              className="font-mono text-[10px] tracking-[0.22em] uppercase"
+              style={{ color: "var(--fg-muted)" }}
+              dir="ltr"
+            >
+              © {year}
+            </span>
+          </div>
         </div>
       </div>
     </footer>

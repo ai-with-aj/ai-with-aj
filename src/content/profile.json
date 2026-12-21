@@ -1,0 +1,201 @@
+{
+  "slug": "abdullatif-algharaballi",
+  "siteUrl": "https://ai-with-aj.vercel.app",
+  "nameAr": "عبداللطيف الغربللي",
+  "fullNameAr": "عبداللطيف جابر الغربللي",
+  "nameEn": "Abdullatif Algharaballi",
+  "fullNameEn": "Abdullatif Jaber Algharaballi",
+  "alternateNames": [
+    "م. عبداللطيف الغربللي",
+    "عبد اللطيف الغربللي",
+    "عبداللطيف الغربلي",
+    "Abdullatif Al-Gharaballi",
+    "Abdullatif Al-Gharballi",
+    "Abdullateef Algharabally",
+    "Eng. Abdullatif Algharaballi",
+    "AJ",
+    "AI with AJ"
+  ],
+  "headlineAr": "مدرّب معتمد في الذكاء الاصطناعي وصانع محتوى",
+  "headlineEn": "Certified AI Trainer & Content Creator · Kuwait",
+  "photo": "/profile/abdullatif-algharaballi.jpg",
+  "summaryAr": [
+    "م. عبداللطيف جابر الغربللي، مهندس ميكانيك كويتي، ومدرّب معتمد في الذكاء الاصطناعي وصانع محتوى. يعمل في مجال التدريب وصناعة المحتوى بالذكاء الاصطناعي منذ سنة 2024 حتى اليوم.",
+    "درّب أكثر من 850 متدرب وقدّم أكثر من 35 دورة في صناعة الصور والفيديو والإعلانات بالذكاء الاصطناعي، وهو مؤسس شركة Ai Frame Works المختصة بالتسويق والإعلانات بالذكاء الاصطناعي، وصاحب منصة AI with AJ للتدريب."
+  ],
+  "summaryEn": [
+    "Eng. Abdullatif Jaber Algharaballi is a Kuwaiti mechanical engineer, certified artificial intelligence trainer and content creator. He has worked in AI training and AI content creation since 2024.",
+    "He has trained more than 850 trainees and delivered more than 35 courses on AI image, video and advertising production. He is the founder of Ai Frame Works, a company specialised in AI-powered marketing and advertising, and runs the AI with AJ training platform."
+  ],
+  "stats": [
+    {
+      "value": "850+",
+      "labelAr": "متدرب",
+      "labelEn": "trainees"
+    },
+    {
+      "value": "35+",
+      "labelAr": "دورة",
+      "labelEn": "courses"
+    },
+    {
+      "value": "2024",
+      "labelAr": "بداية التدريب بالذكاء الاصطناعي",
+      "labelEn": "AI training since"
+    }
+  ],
+  "achievementsAr": [
+    "حاصل على عدة شهادات معتمدة ودورات في الذكاء الاصطناعي",
+    "تدريب أكثر من 850 متدرب",
+    "تقديم أكثر من 35 دورة",
+    "مؤسس شركة Ai Frame Works المختصة بالتسويق والإعلانات بالذكاء الاصطناعي",
+    "ضيف في برامج تلفزيون الكويت: ليالي الكويت، مساء الخير يا كويت، عيدكم مبارك"
+  ],
+  "achievementsEn": [
+    "Holds multiple accredited certificates and courses in artificial intelligence",
+    "Trained more than 850 trainees",
+    "Delivered more than 35 courses",
+    "Founder of Ai Frame Works, specialised in AI marketing and advertising",
+    "Guest on Kuwait TV programmes: Layali Al Kuwait, Masa Al Khair Ya Kuwait, Eidkum Mubarak"
+  ],
+  "partnersAr": [
+    "دورة صناعة المحتوى بالذكاء الاصطناعي",
+    "دورات.كوم",
+    "مركز الشيخ صباح الأحمد للموهبة والإبداع",
+    "جائزة سالم العلي",
+    "ذاكرة الكويت",
+    "جامعة الكويت"
+  ],
+  "partnersEn": [
+    "AI Content Creation course",
+    "Dawrat.com",
+    "Sheikh Sabah Al-Ahmad Center for Giftedness and Creativity",
+    "Salem Al-Ali Award",
+    "Kuwait Memory (Thakirat Al Kuwait)",
+    "Kuwait University"
+  ],
+  "experience": [
+    {
+      "roleAr": "مؤسس",
+      "roleEn": "Founder",
+      "orgAr": "Ai Frame Works",
+      "orgEn": "Ai Frame Works",
+      "period": "2024 — NOW"
+    },
+    {
+      "roleAr": "مدرّب معتمد في الذكاء الاصطناعي",
+      "roleEn": "Certified AI Trainer",
+      "orgAr": "AI with AJ",
+      "orgEn": "AI with AJ",
+      "period": "2024 — NOW"
+    },
+    {
+      "roleAr": "مهندس",
+      "roleEn": "Engineer",
+      "orgAr": "شركة نفط الكويت",
+      "orgEn": "Kuwait Oil Company (KOC)",
+      "period": "2019 — NOW"
+    },
+    {
+      "roleAr": "مهندس",
+      "roleEn": "Engineer",
+      "orgAr": "وزارة الكهرباء والماء",
+      "orgEn": "Ministry of Electricity and Water",
+      "period": "2011 — 2019"
+    }
+  ],
+  "education": {
+    "degreeAr": "بكالوريوس هندسة ميكانيكية",
+    "degreeEn": "B.Sc. Mechanical Engineering",
+    "year": "2011"
+  },
+  "skillsEn": [
+    "AI image & video generation",
+    "AI advertising",
+    "Training",
+    "Claude coding",
+    "Web design",
+    "Design thinking",
+    "Communication skills",
+    "Project management tools"
+  ],
+  "knowsAbout": [
+    "Artificial intelligence",
+    "Generative AI",
+    "AI video production",
+    "AI advertising",
+    "Content creation",
+    "Claude Code",
+    "Prompt engineering",
+    "Mechanical engineering"
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "interviews": [
+    {
+      "id": "Aq3YY9ft_t0",
+      "titleAr": "لقاء عبداللطيف الغربللي في برنامج (مساء الخير يا كويت) عن الذكاء الاصطناعي وصناعة المحتوى الوطني",
+      "titleEn": "Abdullatif Algharaballi on “Masa Al Khair Ya Kuwait”: AI and national content creation",
+      "showAr": "مساء الخير يا كويت",
+      "thumb": "/profile/interviews/Aq3YY9ft_t0.jpg"
+    },
+    {
+      "id": "_U22G73S25Y",
+      "titleAr": "لقاء عبداللطيف الغربللي في برنامج (ليالي الكويت) عن مستقبل تطبيقات الذكاء الاصطناعي",
+      "titleEn": "Abdullatif Algharaballi on “Layali Al Kuwait”: the future of AI applications",
+      "showAr": "ليالي الكويت",
+      "thumb": "/profile/interviews/U22G73S25Y.jpg"
+    },
+    {
+      "id": "rD8GbyYg7k8",
+      "titleAr": "لقاء عبداللطيف الغربللي في برنامج (ليالي الكويت) عن تقنيات الذكاء الاصطناعي",
+      "titleEn": "Abdullatif Algharaballi on “Layali Al Kuwait”: AI technologies",
+      "showAr": "ليالي الكويت",
+      "thumb": "/profile/interviews/rD8GbyYg7k8.jpg"
+    },
+    {
+      "id": "LH0Y8oMKnV8",
+      "titleAr": "لقاء عبداللطيف الغربللي في برنامج (عيدكم مبارك) عن تصميم فواصل البرنامج باستخدام الذكاء الاصطناعي",
+      "titleEn": "Abdullatif Algharaballi on “Eidkum Mubarak”: designing the show's bumpers with AI",
+      "showAr": "عيدكم مبارك",
+      "thumb": "/profile/interviews/LH0Y8oMKnV8.jpg"
+    }
+  ],
+  "sameAs": [
+    "https://instagram.com/ai.with.aj",
+    "https://ai-with-aj.vercel.app",
+    "https://kibmubader.com/products/ai-algharaballi"
+  ],
+  "courses": [
+    {
+      "titleAr": "دورة صناعة المحتوى والدعايات بالذكاء الاصطناعي (AI Short Films)",
+      "titleEn": "AI Content & Advertising Course (AI Short Films)",
+      "detailAr": "3 أيام · 9 ساعات · صور وفيديو وصوت وإعلانات بأدوات الذكاء الاصطناعي",
+      "detailEn": "3 days · 9 hours · AI images, video, sound and ads",
+      "url": "/ai-video"
+    },
+    {
+      "titleAr": "بوتكامب Claude Code وصناعة الأفلام",
+      "titleEn": "Claude Code & Film Making Bootcamp",
+      "detailAr": "5 أيام · بالشراكة مع مشعل المنيس · برمجة مواقع وتطبيقات وصناعة أفلام بالذكاء الاصطناعي",
+      "detailEn": "5 days · co-taught with Mishaal Al-Munayes · building web apps and films with AI",
+      "url": "/bootcamp"
+    },
+    {
+      "titleAr": "دورة صناعة الفكرة ومصدر الدخل",
+      "titleEn": "Idea Creation & Income Source Course",
+      "detailAr": "3 أيام · 9 ساعات",
+      "detailEn": "3 days · 9 hours",
+      "url": ""
+    },
+    {
+      "titleAr": "ورشة صناعة الإعلانات بالذكاء الاصطناعي — KIB مبادر",
+      "titleEn": "AI Advertising Workshop — KIB Mubader",
+      "detailAr": "ورشة ضمن منصة KIB مبادر",
+      "detailEn": "Workshop on the KIB Mubader platform",
+      "url": "https://kibmubader.com/products/ai-algharaballi"
+    }
+  ]
+}

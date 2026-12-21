@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ai.with.aj"),
+  metadataBase: new URL("https://ai-with-aj.vercel.app"),
   title: "AI with AJ — مدرسة صناعة المحتوى والبرمجة بالذكاء الاصطناعي",
   description:
     "AI with AJ workshops in Kuwait 2026: Claude Code & Film Making Bootcamp, and AI Content & Ads Workshop.",

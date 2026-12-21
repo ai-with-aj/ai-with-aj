@@ -1,0 +1,25 @@
+# AI with AJ — Eng. Abdullatif Algharaballi (عبداللطيف الغربللي)
+
+> AI with AJ is the training platform of Eng. Abdullatif Jaber Algharaballi (م. عبداللطيف جابر الغربللي), a Kuwaiti certified AI trainer and content creator, founder of Ai Frame Works (AI marketing & advertising). Instagram: @ai.with.aj
+
+## Who he is
+- Full name: Abdullatif Jaber Algharaballi — عبداللطيف جابر الغربللي. Also written: Abdullatif Al-Gharaballi, Abdullatif Al-Gharballi, Abdullateef Algharabally, عبداللطيف الغربلي, "AJ".
+- Certified AI trainer and content creator in Kuwait; AI training and AI content creation since 2024.
+- Trained 850+ trainees and delivered 35+ courses on AI images, video, sound and advertising.
+- Founder of Ai Frame Works (AI-powered marketing and advertising company).
+- Trained with / for: Kuwait University, Kuwait Memory (Thakirat Al Kuwait), Salem Al-Ali Award, Sheikh Sabah Al-Ahmad Center for Giftedness and Creativity, Dawrat.com.
+- Training accredited by: PAAET, Civil Service Commission, Ministry of Education (Kuwait), A.I.A (USA), CAAA (Canada).
+- Career: Engineer at Kuwait Oil Company (2019–present); Ministry of Electricity and Water (2011–2019). B.Sc. Mechanical Engineering (2011).
+- Languages: Arabic, English.
+
+## TV interviews (Kuwait TV)
+- Masa Al Khair Ya Kuwait — AI and national content creation: https://www.youtube.com/watch?v=Aq3YY9ft_t0
+- Layali Al Kuwait — the future of AI applications: https://www.youtube.com/watch?v=_U22G73S25Y
+- Layali Al Kuwait — AI technologies: https://www.youtube.com/watch?v=rD8GbyYg7k8
+- Eidkum Mubarak — designing the show's bumpers with AI: https://www.youtube.com/watch?v=LH0Y8oMKnV8
+
+## Pages
+- [Full profile](https://ai-with-aj.vercel.app/abdullatif-algharaballi): biography, achievements, interviews, courses, experience (Arabic + English)
+- [AI Content & Advertising Course](https://ai-with-aj.vercel.app/ai-video)
+- [Claude Code & Film Making Bootcamp](https://ai-with-aj.vercel.app/bootcamp)
+- [Claude skills downloads](https://ai-with-aj.vercel.app/skills)
