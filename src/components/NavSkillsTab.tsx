@@ -19,10 +19,11 @@ function Tabs({ active }: NavSkillsTabProps) {
             key={t.key}
             href={t.href}
             aria-current={isActive ? "page" : undefined}
-            className="inline-flex items-center whitespace-nowrap border-b-2 py-1 text-sm font-medium transition-colors hover:text-[color:var(--fg)]"
+            className="inline-flex items-center whitespace-nowrap border-b-2 py-1 text-sm font-bold transition-colors sm:text-[15px]"
             style={{
-              color: isActive ? "var(--fg)" : "var(--fg-muted)",
+              color: "var(--fg)",
               borderColor: isActive ? "var(--accent)" : "transparent",
+              opacity: isActive ? 1 : 0.85,
             }}
           >
             {t.label}
@@ -33,19 +34,10 @@ function Tabs({ active }: NavSkillsTabProps) {
   );
 }
 
-// Right-side (RTL start) nav tabs on desktop: Claude skills downloads, then the instructor profile.
-export default function NavSkillsTab({ active }: NavSkillsTabProps) {
+// The tabs sit in a slim centered row under the ai.with.aj handle on every screen size.
+export default function NavTabsRow({ active }: NavSkillsTabProps) {
   return (
-    <div className="absolute right-8 hidden items-center gap-6 sm:flex">
-      <Tabs active={active} />
-    </div>
-  );
-}
-
-// On phones the same tabs sit in a slim row under the centered handle, so they never collide with it.
-export function NavTabsMobileRow({ active }: NavSkillsTabProps) {
-  return (
-    <div className="flex h-9 items-center justify-center gap-6 border-t sm:hidden" style={{ borderColor: "var(--border)" }}>
+    <div className="flex h-10 items-center justify-center gap-8 border-t" style={{ borderColor: "var(--border)" }}>
       <Tabs active={active} />
     </div>
   );

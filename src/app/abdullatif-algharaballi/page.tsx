@@ -127,7 +127,7 @@ export default function ProfilePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <HubNav active="profile" />
-      <main className="relative mx-auto w-full max-w-5xl px-5 pb-20 pt-32 sm:px-8 sm:pt-28">
+      <main className="relative mx-auto w-full max-w-5xl px-5 pb-20 pt-32 sm:px-8 sm:pt-36">
         {/* Header */}
         <section className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
           <div>

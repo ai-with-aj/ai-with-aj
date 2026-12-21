@@ -1,6 +1,6 @@
 import Link from "next/link";
 import BrandNavMark from "@/components/BrandNavMark";
-import NavSkillsTab, { NavTabsMobileRow } from "@/components/NavSkillsTab";
+import NavTabsRow from "@/components/NavSkillsTab";
 
 interface HubNavProps {
   active?: "courses" | "skills" | "profile";
@@ -40,9 +40,8 @@ export default function HubNav({ active = "courses" }: HubNavProps) {
           </Link>
         )}
         <BrandNavMark compact />
-        <NavSkillsTab active={active === "courses" ? undefined : active} />
       </nav>
-      <NavTabsMobileRow active={active === "courses" ? undefined : active} />
+      <NavTabsRow active={active === "courses" ? undefined : active} />
     </header>
   );
 }

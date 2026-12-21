@@ -28,7 +28,7 @@ export default function Hero({ course }: HeroProps) {
   return (
     <section
       id="top"
-      className="relative w-full pt-28 sm:pt-24 lg:pt-28 pb-10 sm:pb-12 lg:pb-16"
+      className="relative w-full pt-28 sm:pt-32 lg:pt-36 pb-10 sm:pb-12 lg:pb-16"
     >
       <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="grid gap-7 sm:gap-10 lg:gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">

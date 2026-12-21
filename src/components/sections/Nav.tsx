@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import BrandNavMark from "@/components/BrandNavMark";
-import NavSkillsTab, { NavTabsMobileRow } from "@/components/NavSkillsTab";
+import NavTabsRow from "@/components/NavSkillsTab";
 import { getAllCourses, type ResolvedCourse } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
@@ -69,9 +69,8 @@ export default function Nav({ course }: NavProps = {}) {
         )}
 
         <BrandNavMark course={course} compact />
-        <NavSkillsTab />
       </nav>
-      <NavTabsMobileRow />
+      <NavTabsRow />
     </header>
   );
 }
