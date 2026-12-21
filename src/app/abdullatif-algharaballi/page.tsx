@@ -155,7 +155,7 @@ export default function ProfilePage() {
             alt={`${profile.nameAr} — ${profile.nameEn}`}
             width={288}
             height={288}
-            className="mx-auto h-60 w-60 rounded-md border object-cover sm:h-72 sm:w-72"
+            className="order-first mx-auto h-60 w-60 rounded-md border object-cover sm:h-72 sm:w-72 md:order-none"
             style={{ borderColor: "var(--border)" }}
           />
         </section>
