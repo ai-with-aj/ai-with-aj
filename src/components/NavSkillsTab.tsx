@@ -1,22 +1,52 @@
 import Link from "next/link";
 
 interface NavSkillsTabProps {
-  active?: boolean;
+  active?: "skills" | "profile";
 }
 
-// Right-side (RTL start) nav tab that opens the Claude skills downloads page.
-export default function NavSkillsTab({ active = false }: NavSkillsTabProps) {
+const TABS = [
+  { key: "skills", href: "/skills", label: "السكلات" },
+  { key: "profile", href: "/abdullatif-algharaballi", label: "عن عبداللطيف الغربللي" },
+] as const;
+
+function Tabs({ active }: NavSkillsTabProps) {
   return (
-    <Link
-      href="/skills"
-      aria-current={active ? "page" : undefined}
-      className="absolute right-5 inline-flex items-center border-b-2 py-1 text-sm font-medium transition-colors hover:text-[color:var(--fg)] sm:right-8"
-      style={{
-        color: active ? "var(--fg)" : "var(--fg-muted)",
-        borderColor: active ? "var(--accent)" : "transparent",
-      }}
-    >
-      السكلات
-    </Link>
+    <>
+      {TABS.map((t) => {
+        const isActive = active === t.key;
+        return (
+          <Link
+            key={t.key}
+            href={t.href}
+            aria-current={isActive ? "page" : undefined}
+            className="inline-flex items-center whitespace-nowrap border-b-2 py-1 text-sm font-medium transition-colors hover:text-[color:var(--fg)]"
+            style={{
+              color: isActive ? "var(--fg)" : "var(--fg-muted)",
+              borderColor: isActive ? "var(--accent)" : "transparent",
+            }}
+          >
+            {t.label}
+          </Link>
+        );
+      })}
+    </>
+  );
+}
+
+// Right-side (RTL start) nav tabs on desktop: Claude skills downloads, then the instructor profile.
+export default function NavSkillsTab({ active }: NavSkillsTabProps) {
+  return (
+    <div className="absolute right-8 hidden items-center gap-6 sm:flex">
+      <Tabs active={active} />
+    </div>
+  );
+}
+
+// On phones the same tabs sit in a slim row under the centered handle, so they never collide with it.
+export function NavTabsMobileRow({ active }: NavSkillsTabProps) {
+  return (
+    <div className="flex h-9 items-center justify-center gap-6 border-t sm:hidden" style={{ borderColor: "var(--border)" }}>
+      <Tabs active={active} />
+    </div>
   );
 }

@@ -25,5 +25,4 @@
 ## Pages
 - [Full profile](https://ai-with-aj.vercel.app/abdullatif-algharaballi): biography, achievements, interviews, courses, experience (Arabic + English)
 - [AI Content & Advertising Course](https://ai-with-aj.vercel.app/ai-video)
-- [Claude Code & Film Making Bootcamp](https://ai-with-aj.vercel.app/bootcamp)
 - [Claude skills downloads](https://ai-with-aj.vercel.app/skills)

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     title: `${profile.nameAr} — ${profile.headlineAr}`,
     description: profile.summaryAr[0],
-    images: [{ url: PHOTO_URL, width: 800, height: 800, alt: profile.nameEn }],
+    images: [{ url: PHOTO_URL, width: 1000, height: 1000, alt: profile.nameEn }],
     locale: "ar_KW",
   },
   twitter: {
@@ -127,7 +127,7 @@ export default function ProfilePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <HubNav active="profile" />
-      <main className="relative mx-auto w-full max-w-5xl px-5 pb-20 pt-24 sm:px-8 sm:pt-28">
+      <main className="relative mx-auto w-full max-w-5xl px-5 pb-20 pt-32 sm:px-8 sm:pt-28">
         {/* Header */}
         <section className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
           <div>
@@ -153,9 +153,9 @@ export default function ProfilePage() {
           <img
             src={profile.photo}
             alt={`${profile.nameAr} — ${profile.nameEn}`}
-            width={260}
-            height={260}
-            className="mx-auto h-52 w-52 rounded-full border object-cover sm:h-64 sm:w-64"
+            width={288}
+            height={288}
+            className="mx-auto h-60 w-60 rounded-md border object-cover sm:h-72 sm:w-72"
             style={{ borderColor: "var(--border)" }}
           />
         </section>

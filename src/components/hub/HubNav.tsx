@@ -1,6 +1,6 @@
 import Link from "next/link";
 import BrandNavMark from "@/components/BrandNavMark";
-import NavSkillsTab from "@/components/NavSkillsTab";
+import NavSkillsTab, { NavTabsMobileRow } from "@/components/NavSkillsTab";
 
 interface HubNavProps {
   active?: "courses" | "skills" | "profile";
@@ -16,15 +16,6 @@ export default function HubNav({ active = "courses" }: HubNavProps) {
       }}
     >
       <nav className="relative mx-auto flex h-14 max-w-7xl items-center justify-center px-5 sm:px-8">
-        {active === "courses" && (
-          <Link
-            href="/abdullatif-algharaballi"
-            className="absolute left-5 inline-flex items-center text-sm font-medium transition-colors hover:text-[color:var(--fg)] sm:left-8"
-            style={{ color: "var(--fg-muted)" }}
-          >
-            عن المدرّب
-          </Link>
-        )}
         {active !== "courses" && (
           <Link
             href="/"
@@ -49,8 +40,9 @@ export default function HubNav({ active = "courses" }: HubNavProps) {
           </Link>
         )}
         <BrandNavMark compact />
-        <NavSkillsTab active={active === "skills"} />
+        <NavSkillsTab active={active === "courses" ? undefined : active} />
       </nav>
+      <NavTabsMobileRow active={active === "courses" ? undefined : active} />
     </header>
   );
 }
