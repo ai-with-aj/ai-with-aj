@@ -70,7 +70,7 @@ function buildJsonLd() {
         })),
         alumniOf: { "@type": "EducationalOrganization", name: `${profile.education.degreeEn} (${profile.education.year})` },
         worksFor: [
-          { "@type": "Organization", name: "Ai Frame Works", description: "AI marketing and advertising company (founder)" },
+          { "@type": "Organization", name: "Ai Frame Works", description: "AI marketing and advertising company (founder)", sameAs: profile.companyInstagram },
           { "@type": "Organization", name: "AI with AJ", url: profile.siteUrl },
           { "@type": "Organization", name: "Kuwait Oil Company" },
         ],

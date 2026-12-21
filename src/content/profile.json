@@ -39,40 +39,48 @@
       "labelEn": "courses"
     },
     {
-      "value": "2024",
-      "labelAr": "بداية التدريب بالذكاء الاصطناعي",
-      "labelEn": "AI training since"
+      "value": "41K+",
+      "labelAr": "متابع بإنستغرام",
+      "labelEn": "Instagram followers"
     }
   ],
   "achievementsAr": [
-    "حاصل على عدة شهادات معتمدة ودورات في الذكاء الاصطناعي",
-    "تدريب أكثر من 850 متدرب",
-    "تقديم أكثر من 35 دورة",
+    "تدريب أكثر من 850 متدرب وتقديم أكثر من 35 دورة",
+    "درّب 9 من أصل 10 فائزين في «فيلماثون الكويت»، أول فيلماثون للأفلام الوطنية بالذكاء الاصطناعي، بالتعاون مع ذاكرة الكويت ودورات.كوم وشركة VO",
+    "دورة صناعة الأفلام القصيرة والدعايات بالذكاء الاصطناعي في الرياض، المملكة العربية السعودية، مع دورات.كوم",
+    "ضيف في برامج تلفزيون الكويت: ليالي الكويت، مساء الخير يا كويت، عيدكم مبارك",
     "مؤسس شركة Ai Frame Works المختصة بالتسويق والإعلانات بالذكاء الاصطناعي",
-    "ضيف في برامج تلفزيون الكويت: ليالي الكويت، مساء الخير يا كويت، عيدكم مبارك"
+    "شهادات دوراته معتمدة من ديوان الخدمة المدنية والهيئة العامة للتعليم التطبيقي والتدريب",
+    "أكثر من 41 ألف متابع على إنستغرام @ai.with.aj، ومقاطع ذكاء اصطناعي وصلت لآلاف التفاعلات"
   ],
   "achievementsEn": [
-    "Holds multiple accredited certificates and courses in artificial intelligence",
-    "Trained more than 850 trainees",
-    "Delivered more than 35 courses",
+    "Trained 850+ trainees and delivered 35+ courses",
+    "Trained 9 of the 10 winners of Filmathon Kuwait, the first Kuwaiti filmathon for national films made with AI, with Kuwait Memory, Dawrat.com and VO",
+    "Delivered the AI Short Films & Advertising course in Riyadh, Saudi Arabia, with Dawrat.com",
+    "Guest on Kuwait TV programmes: Layali Al Kuwait, Masa Al Khair Ya Kuwait, Eidkum Mubarak",
     "Founder of Ai Frame Works, specialised in AI marketing and advertising",
-    "Guest on Kuwait TV programmes: Layali Al Kuwait, Masa Al Khair Ya Kuwait, Eidkum Mubarak"
+    "Course certificates accredited by the Civil Service Commission and PAAET",
+    "41K+ Instagram followers (@ai.with.aj) with viral AI video content"
   ],
   "partnersAr": [
-    "دورة صناعة المحتوى بالذكاء الاصطناعي",
+    "جامعة الكويت",
+    "ذاكرة الكويت",
+    "فيلماثون الكويت",
     "دورات.كوم",
+    "شركة VO",
     "مركز الشيخ صباح الأحمد للموهبة والإبداع",
     "جائزة سالم العلي",
-    "ذاكرة الكويت",
-    "جامعة الكويت"
+    "KIB مبادر"
   ],
   "partnersEn": [
-    "AI Content Creation course",
+    "Kuwait University",
+    "Kuwait Memory (Thakirat Al Kuwait)",
+    "Filmathon Kuwait",
     "Dawrat.com",
+    "VO Kuwait",
     "Sheikh Sabah Al-Ahmad Center for Giftedness and Creativity",
     "Salem Al-Ali Award",
-    "Kuwait Memory (Thakirat Al Kuwait)",
-    "Kuwait University"
+    "KIB Mubader"
   ],
   "experience": [
     {
@@ -165,16 +173,32 @@
   ],
   "sameAs": [
     "https://instagram.com/ai.with.aj",
+    "https://www.instagram.com/ai.with.aj/",
     "https://ai-with-aj.vercel.app",
+    "https://www.dawrat.com/course/higgsfield-course",
     "https://kibmubader.com/products/ai-algharaballi"
   ],
   "courses": [
     {
       "titleAr": "دورة صناعة المحتوى والدعايات بالذكاء الاصطناعي (AI Short Films)",
       "titleEn": "AI Content & Advertising Course (AI Short Films)",
-      "detailAr": "3 أيام · 9 ساعات · صور وفيديو وصوت وإعلانات بأدوات الذكاء الاصطناعي",
-      "detailEn": "3 days · 9 hours · AI images, video, sound and ads",
+      "detailAr": "3 أيام · 9 ساعات · صور وبوسترات، فيديو وأفلام ودعايات بجودة سينمائية، مونتاج وصوتيات · شهادة معتمدة",
+      "detailEn": "3 days · 9 hours · images & posters, cinematic video & ads, editing & sound · accredited certificate",
       "url": "/ai-video"
+    },
+    {
+      "titleAr": "دورة صناعة الأفلام القصيرة والدعايات بالذكاء الاصطناعي — الرياض",
+      "titleEn": "AI Short Films & Advertising Course — Riyadh, KSA",
+      "detailAr": "المملكة العربية السعودية · بالتعاون مع دورات.كوم",
+      "detailEn": "Saudi Arabia · with Dawrat.com",
+      "url": ""
+    },
+    {
+      "titleAr": "فيلماثون الكويت — تدريب المشاركين",
+      "titleEn": "Filmathon Kuwait — participant training",
+      "detailAr": "أفلام وطنية بالذكاء الاصطناعي · 9 فائزين من أصل 10 من متدربيه",
+      "detailEn": "National films made with AI · 9 of 10 winners were his trainees",
+      "url": ""
     },
     {
       "titleAr": "بوتكامب Claude Code وصناعة الأفلام",
@@ -184,11 +208,18 @@
       "url": "/bootcamp"
     },
     {
-      "titleAr": "دورة صناعة الفكرة ومصدر الدخل",
-      "titleEn": "Idea Creation & Income Source Course",
-      "detailAr": "3 أيام · 9 ساعات",
-      "detailEn": "3 days · 9 hours",
+      "titleAr": "دورة صناعة الفكرة ومصدر الدخل باستخدام Claude",
+      "titleEn": "Idea Creation & Income Source Course with Claude",
+      "detailAr": "3 أيام · تحويل الأفكار إلى مشاريع والمهارات إلى خدمات باستخدام Claude",
+      "detailEn": "3 days · turning ideas into projects and skills into sellable services with Claude",
       "url": ""
+    },
+    {
+      "titleAr": "دورة Higgsfield أونلاين",
+      "titleEn": "Higgsfield Online Course",
+      "detailAr": "على منصة دورات.كوم",
+      "detailEn": "On Dawrat.com",
+      "url": "https://www.dawrat.com/course/higgsfield-course"
     },
     {
       "titleAr": "ورشة صناعة الإعلانات بالذكاء الاصطناعي — KIB مبادر",
@@ -197,5 +228,6 @@
       "detailEn": "Workshop on the KIB Mubader platform",
       "url": "https://kibmubader.com/products/ai-algharaballi"
     }
-  ]
+  ],
+  "companyInstagram": "https://instagram.com/aiworks.kw"
 }
