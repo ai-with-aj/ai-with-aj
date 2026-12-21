@@ -1,4 +1,8 @@
 import Link from "next/link";
+import aiVideo from "@/content/courses/ai-video.json";
+
+// Same blue as the site's course dates and AI Video accent.
+const TAB_BLUE = aiVideo.accentColor;
 
 interface NavSkillsTabProps {
   active?: "skills" | "profile";
@@ -21,10 +25,9 @@ function Tabs({ active }: NavSkillsTabProps) {
             aria-current={isActive ? "page" : undefined}
             className="inline-flex items-center whitespace-nowrap border-b-2 py-1 text-sm font-bold transition-colors sm:text-[15px]"
             style={{
-              color: "var(--fg)",
-              borderColor: isActive ? "var(--accent)" : "transparent",
-              opacity: isActive ? 1 : 0.85,
-            }}
+              color: TAB_BLUE,
+              borderColor: isActive ? TAB_BLUE : "transparent",
+                          }}
           >
             {t.label}
           </Link>
