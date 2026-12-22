@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createEnergy } from "./robot-energy";
 import "./RobotScene.css";
 
 /**
  * Robot 330 in the engine hall: the interactive backdrop of the AI Video hero.
- * Seven transparent layers moved with CSS transforms plus a small 2D canvas for
- * dust. No libraries. Purely decorative, so it is hidden from assistive tech.
+ * It waves hello on load, then every separate pointer movement plays the next act:
+ * kung fu stance with blue electricity, power-up with yellow fire, burnt out and
+ * smoking, and round again. Transparent layers moved with CSS transforms; the
+ * energy is drawn by robot-energy.ts on two small canvases. No libraries.
+ * Purely decorative, so it is hidden from assistive tech.
  * Under prefers-reduced-motion it stays a still picture.
  */
 const DIR = "/courses/ai-video/robot";
@@ -27,20 +31,31 @@ export default function RobotScene() {
           <i className="rh-led" style={{ left: "10.5%", top: "42.5%", animationDelay: "-1.7s", animationDuration: "6.5s" }} />
           <i className="rh-led" style={{ left: "58.9%", top: "28.1%", animationDelay: "-3s", animationDuration: "5.2s" }} />
         </div>
+        <div className="rh-dark" />
         <div className="rh-lamp" />
-        <div className="rh-robot">
-          <div className="rh-body"><img src={`${DIR}/body.webp`} alt="" /></div>
-          <div className="rh-head">
-            <img src={`${DIR}/head.webp`} alt="" />
-            <div className="rh-iris a"><img src={`${DIR}/iris0.webp`} alt="" /></div>
-            <div className="rh-iris b"><img src={`${DIR}/iris1.webp`} alt="" /></div>
+        <div className="rh-act">
+          <canvas className="rh-back" />
+          <div className="rh-robot">
+            <img className="rh-pose idle" src={`${DIR}/floor.webp`} alt="" />
+            <div className="rh-body"><img src={`${DIR}/body.webp`} alt="" /></div>
+            <div className="rh-head">
+              <img src={`${DIR}/head.webp`} alt="" />
+              <div className="rh-iris a"><img src={`${DIR}/iris0.webp`} alt="" /></div>
+              <div className="rh-iris b"><img src={`${DIR}/iris1.webp`} alt="" /></div>
+            </div>
+            <div className="rh-arm">
+              <img className="rh-palm" src={`${DIR}/palm.webp`} alt="" style={{ opacity: 0 }} />
+              <img className="rh-fist" src={`${DIR}/arm.webp`} alt="" />
+            </div>
           </div>
-          <div className="rh-arm">
-            <img className="rh-palm" src={`${DIR}/palm.webp`} alt="" style={{ opacity: 0 }} />
-            <img className="rh-fist" src={`${DIR}/arm.webp`} alt="" />
-          </div>
+          {["kungfu", "power", "tired"].map((name) => (
+            <div key={name} className={`rh-pose ${name}`} style={{ opacity: 0 }}>
+              <img src={`${DIR}/${name}.webp`} alt="" fetchPriority="low" />
+              <i style={{ maskImage: `url(${DIR}/${name}.webp)`, WebkitMaskImage: `url(${DIR}/${name}.webp)` }} />
+            </div>
+          ))}
+          <canvas className="rh-front" />
         </div>
-        <canvas />
         <div className="rh-dim" />
         <div className="rh-hit" />
       </div>
@@ -56,16 +71,35 @@ function animate(root: HTMLElement): () => void {
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const stage = $('.rh-stage'), plate = $('.rh-plate'), robot = $('.rh-robot'), body = $('.rh-body'),
     head = $('.rh-head'), arm = $('.rh-arm'), fist = $('.rh-fist'), palm = $('.rh-palm'), irises = [...root.querySelectorAll<HTMLElement>('.rh-iris')],
-    canvas = $<HTMLCanvasElement>('canvas'), ctx = canvas.getContext('2d')!, hit = $('.rh-hit');
+    act = $('.rh-act'), hit = $('.rh-hit'),
+    poses = [robot, $('.rh-pose.kungfu'), $('.rh-pose.power'), $('.rh-pose.tired')];
+  const dark = $('.rh-dark'), tint = poses.map(p => p.querySelector<HTMLElement>(':scope > i')!);
+  const energy = createEnergy($<HTMLCanvasElement>('.rh-back'), $<HTMLCanvasElement>('.rh-front'));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
   // Springs: x = value, v = velocity, t = target
   const spring = (k: number, d: number): Spring => ({ x: 0, v: 0, t: 0, k, d });
-  const S = { hx: spring(42, 9), hy: spring(42, 9), ex: spring(190, 22), ey: spring(190, 22), out: spring(60, 13), hop: spring(150, 11) };
+  const S = { hx: spring(42, 9), hy: spring(42, 9), ex: spring(190, 22), ey: spring(190, 22), out: spring(60, 13), hop: spring(150, 11), squash: spring(210, 13), back: spring(70, 13) };
   const step = (s: Spring, dt: number) => { s.v += ((s.t - s.x) * s.k - s.v * s.d) * dt; s.x += s.v * dt; };
 
-  let lastPointer = -1e9, nextLook = 0, nextBlink = 2.5, blinkAt = -9, waveUntil = 0, phase = 0, travel = 0, px = 0, py = 0, shockAt = -9, now = 0;
+  let lastPointer = -1e9, nextLook = 0, nextBlink = 2.5, blinkAt = -9, waveUntil = 0, phase = 0, travel = 0, movedAt = 0, px = 0, py = 0, shockAt = -9, now = 0;
+
+  // Acts: 0 hello, 1 kung fu + electricity, 2 power-up + fire, 3 burnt out.
+  const SWAP = [0, .26, .3, .85];   // seconds into the act when the new pose appears
+  const LOCK = [0, 2.2, 2.4, 2.6];  // an act always gets this long before the next one
+  let actNo = 0, shown = 0, actAt = 0, landed = true, queued = false, counted = false, power = 0, ready = false;
+  Promise.all(poses.slice(1).map(p => p.querySelector('img')!.decode())).then(() => { ready = true; }, () => {});
+
+  function nextAct() {
+    actNo = actNo % 3 + 1; actAt = now; landed = false; queued = false;
+    S.squash.v = actNo === 3 ? 0 : 3.2; // crouch before the move
+  }
+  function gesture() {
+    if (!ready) { wave(1.4); return; }
+    if (now - actAt > LOCK[actNo]) nextAct(); else queued = true;
+  }
+
 
   function lookAt(x: number, y: number) {
     const r = stage.getBoundingClientRect();
@@ -73,13 +107,15 @@ function animate(root: HTMLElement): () => void {
     const tx = clamp(dx / (r.width * .38), -1, 1), ty = clamp(dy / (r.height * .55), -1, 1);
     S.hx.t = S.ex.t = tx; S.hy.t = S.ey.t = ty;
   }
-  // Any real pointer movement makes the robot wave; it stops shortly after the pointer rests.
   const wave = (s: number) => { waveUntil = Math.max(waveUntil, now + s); };
+  // One continuous movement is one gesture; it has to rest before the next one counts.
   const onMove = (e: PointerEvent) => {
     lookAt(e.clientX, e.clientY);
-    travel = (now - lastPointer > .4 ? 0 : travel) + Math.hypot(e.clientX - px, e.clientY - py);
+    if (e.timeStamp - movedAt > 300) { travel = 0; counted = false; }
+    else travel += Math.hypot(e.clientX - px, e.clientY - py);
+    movedAt = e.timeStamp;
     px = e.clientX; py = e.clientY; lastPointer = now;
-    if (travel > 24) wave(1.1);
+    if (!counted && travel > (e.pointerType === 'mouse' ? 24 : 6)) { counted = true; gesture(); }
   };
   addEventListener('pointermove', onMove, { passive: true, signal });
   addEventListener('pointerdown', onMove, { passive: true, signal });
@@ -89,28 +125,11 @@ function animate(root: HTMLElement): () => void {
     const r = e.target.getBoundingClientRect(); lastPointer = now; lookAt(r.left + r.width / 2, r.top + r.height / 2);
   }, { signal });
 
-  hit.addEventListener('click', () => { if (still.matches) return; wave(2.2); shockAt = now; S.hop.v = 9; blinkAt = now + .32; }, { signal });
+  hit.addEventListener('click', () => { if (still.matches || counted) return; counted = true; gesture(); }, { signal });
 
-  // Dust drifting through the lamp light
-  const motes = Array.from({ length: 30 }, (_, i) => ({ x: .06 + Math.random() * .5, y: Math.random(), z: .4 + Math.random() * .6, p: i * 1.7 }));
-  let W = 0, H = 0;
-  const size = () => {
-    const d = Math.min(devicePixelRatio || 1, 1.5);
-    W = canvas.width = Math.round(stage.clientWidth * d); H = canvas.height = Math.round(stage.clientHeight * d);
-  };
+  const size = () => energy.resize(stage.clientWidth);
   const resize = new ResizeObserver(size);
   resize.observe(stage); size();
-  function dust(dt: number) {
-    ctx.clearRect(0, 0, W, H);
-    for (const m of motes) {
-      m.y -= dt * .012 * m.z; m.x += Math.sin(now * .3 + m.p) * dt * .004;
-      if (m.y < -.02) { m.y = 1.02; m.x = .06 + Math.random() * .5; }
-      const lit = Math.max(0, 1 - Math.hypot((m.x - .27) * 2.4, (m.y - .1) * 1.05));
-      ctx.globalAlpha = (.08 + .55 * lit) * (.65 + .35 * Math.sin(now * .8 + m.p));
-      ctx.fillStyle = '#bff2ea';
-      ctx.beginPath(); ctx.arc((m.x - S.hx.x * .006 * m.z) * W, m.y * H, m.z * W * .0009, 0, 7); ctx.fill();
-    }
-  }
 
   function draw(dt: number) {
     // Nobody is pointing at anything (or it is a phone): look around on its own.
@@ -127,16 +146,50 @@ function animate(root: HTMLElement): () => void {
     if (S.out.x < .05) phase = 0; else phase += dt * 9.5;
     for (const s of Object.values(S)) step(s, dt);
 
-    const out = clamp(S.out.x, 0, 1.1), hx = S.hx.x, hy = S.hy.x, breath = Math.sin(now * 1.5), hop = S.hop.x;
-    plate.style.transform = `translate3d(${-hx * .45}%,${-hy * .3}%,0)`;
-    robot.style.transform = `rotate(${hx * .5}deg)`;
-    body.style.transform = `scale(${1 - breath * .0015},${1 + breath * .0035 + hop * .02})`;
-    const lift = breath * -.45 - hop * 3.2;
-    head.style.transform = `perspective(1400px) translate3d(${hx * 1.9}%,${hy * 1.1 + lift}%,0) rotateY(${hx * 9}deg) rotateX(${-hy * 7}deg) rotate(${hx * 4 + out * 2.5}deg)`;
-    arm.style.transform = `translate3d(0,${breath * -.35 - hop * 2}%,0) rotate(${out * (-23 + Math.sin(phase) * 13) + hx * 2.2 * (1 - out)}deg)`;
-    // Curled hand near the head, open palm once it swings out to wave at the camera.
-    const open = clamp((out - .18) / .4, 0, 1);
-    palm.style.opacity = String(Math.min(1, open * 2)); fist.style.opacity = String(Math.min(1, 2 - open * 2));
+    if (queued && now - actAt > LOCK[actNo]) nextAct();
+    const t = now - actAt;
+    if (actNo && shown !== actNo && t > SWAP[actNo]) {
+      shown = actNo;
+      energy.burst(actNo);
+      if (actNo === 1) { S.hop.v = 11; S.back.t = 1; }
+      if (actNo === 2) { S.back.t = .15; S.squash.v = -4; shockAt = now; }
+      if (actNo === 3) { S.back.t = 0; S.squash.v = 5.5; }
+    }
+    if (actNo === 1 && !landed && t > SWAP[1] + .3) { landed = true; S.squash.v = 3.4; energy.land(); }
+
+    // Charge builds up, answers to the pointer, and calms down when it rests.
+    const rest = clamp((now - lastPointer - 2.5) / 3, 0, 1);
+    const goal = actNo === 1 && landed ? 1 - rest * .55 : actNo === 2 && shown === 2 ? 1 - rest * .5 : actNo === 3 && shown === 2 ? (Math.sin(t * 38) > -.1 ? .75 - t * .6 : .1) : 0;
+    power += (goal - power) * Math.min(1, dt * (actNo === 3 ? 22 : actNo === 1 ? 1.7 : 3.2));
+
+    const out = clamp(S.out.x, 0, 1.1), hx = S.hx.x, hy = S.hy.x, breath = Math.sin(now * 1.5), hop = shown ? 0 : S.hop.x;
+    const shake = power * (shown === 2 ? 1 : .45), sx = Math.sin(now * 71) * shake, sy = Math.sin(now * 83 + 1) * shake;
+    plate.style.transform = `translate3d(${-hx * .45 + sx * .07}%,${-hy * .3 + sy * .1}%,0)`;
+    // Whole-robot motion around its boots: hop, step back, crouch, tremble, sway.
+    const lean = shown === 3 ? Math.sin(now * .9) * 1.1 : shown ? hx * .7 : 0;
+    const pant = shown === 3 ? Math.sin(now * 5.2) * .011 * Math.exp(-(t - SWAP[3]) * .16) : shown ? breath * .004 : 0;
+    const sq = S.squash.x, far = 1 - S.back.x * .07, air = shown === 1 ? Math.max(0, S.hop.x) * 9 : 0;
+    const quiet = !shown && Math.abs(sq) < .001;
+    act.style.transform = quiet ? 'none' : `translate3d(${sx * .16}%,${sy * .1 - air - S.back.x * 1.3}%,0) rotate(${lean}deg) scale(${far * (1 + sq * .45 - pant * .5)},${far * (1 - sq * .7 + pant)})`;
+    poses.forEach((p, i) => {
+      // The new pose is there at once and the old one fades from behind it, under a flash.
+      const o = Number(p.style.opacity || 1), v = i === shown ? 1 : Math.max(0, o - dt * 20);
+      if (v !== o) { p.style.opacity = String(v); p.style.visibility = v ? 'visible' : 'hidden'; }
+    });
+    if (tint[shown]) tint[shown].style.opacity = String(power * (.75 + .25 * Math.sin(now * 23)));
+    dark.style.opacity = String(power * (shown === 2 ? .66 : .5));
+    dark.style.visibility = power > .01 ? 'visible' : 'hidden';
+
+    if (!shown) {
+      robot.style.transform = `rotate(${hx * .5}deg)`;
+      body.style.transform = `scale(${1 - breath * .0015},${1 + breath * .0035 + hop * .02})`;
+      const lift = breath * -.45 - hop * 3.2;
+      head.style.transform = `perspective(1400px) translate3d(${hx * 1.9}%,${hy * 1.1 + lift}%,0) rotateY(${hx * 9}deg) rotateX(${-hy * 7}deg) rotate(${hx * 4 + out * 2.5}deg)`;
+      arm.style.transform = `translate3d(0,${breath * -.35 - hop * 2}%,0) rotate(${out * (-23 + Math.sin(phase) * 13) + hx * 2.2 * (1 - out)}deg)`;
+      // Curled hand near the head, open palm once it swings out to wave at the camera.
+      const open = clamp((out - .18) / .4, 0, 1);
+      palm.style.opacity = String(Math.min(1, open * 2)); fist.style.opacity = String(Math.min(1, 2 - open * 2));
+    }
 
     const b = now - blinkAt, lid = b >= 0 && b < .2 ? Math.abs(b - .1) / .1 : 1;
     const sh = now - shockAt, shock = sh < 1.1 ? 1 - sh / 1.1 : 0;
@@ -149,13 +202,15 @@ function animate(root: HTMLElement): () => void {
     const f = shock > .3 && Math.sin(sh * 60) > 0 ? .15 : idle;
     stage.style.setProperty('--lamp', String((.55 + .07 * Math.sin(now * 1.1)) * f));
     stage.style.setProperty('--dim', String((1 - f) * .3));
-    dust(dt);
+    // Pointer in scene units (1280 × 720), so electricity can reach for it.
+    const box = act.getBoundingClientRect(), k = 1280 / box.width;
+    energy.draw(dt, now, { act: shown, t: now - actAt - SWAP[actNo], power, x: (px - box.left) * k, y: (py - box.top) * k, moving: now - lastPointer < .25, drift: hx });
   }
 
   let raf = 0, prev = 0, visible = true;
   function loop(t: number) {
     raf = requestAnimationFrame(loop);
-    const dt = Math.min(.034, (t - prev) / 1000 || 0); prev = t; now += dt; draw(dt);
+    const dt = Math.min(.05, (t - prev) / 1000 || 0); prev = t; now += dt; draw(dt);
   }
   const run = () => {
     const on = visible && !document.hidden && !still.matches;
