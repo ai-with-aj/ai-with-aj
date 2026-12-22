@@ -1,40 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import BrandNavMark from "@/components/BrandNavMark";
 import NavTabsRow from "@/components/NavSkillsTab";
 import { getAllCourses, type ResolvedCourse } from "@/lib/site";
-import { cn } from "@/lib/cn";
 
 interface NavProps {
   course?: ResolvedCourse;
 }
 
 export default function Nav({ course }: NavProps = {}) {
-  const [scrolled, setScrolled] = useState(false);
-
   // Show the back link only when there's a hub to go back to (≥2 courses).
   const showBack = Boolean(course) && getAllCourses().length > 1;
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
+    // Always a dark bar, so the tabs stay readable over the robot scene.
     <header
-      className={cn(
-        "fixed top-0 inset-x-0 z-50 transition-all duration-300",
-        scrolled
-          ? "backdrop-blur-md border-b"
-          : "backdrop-blur-0 border-b border-transparent"
-      )}
+      className="fixed top-0 inset-x-0 z-50 border-b backdrop-blur-md"
       style={{
-        background: scrolled ? "color-mix(in oklab, var(--bg) 72%, transparent)" : "transparent",
-        borderColor: scrolled ? "var(--border)" : "transparent",
+        background: "color-mix(in oklab, var(--bg) 80%, transparent)",
+        borderColor: "var(--border)",
       }}
     >
       <nav className="relative mx-auto flex h-14 max-w-7xl items-center justify-center px-5 sm:px-8">

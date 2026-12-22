@@ -27,12 +27,12 @@
 /* Hero layout around the scene */
 .rh-hero{position:relative;width:100%;overflow:hidden;padding-top:min(118vw,640px);padding-bottom:2.5rem}
 .rh-hero .rh{inset:0 0 auto;height:calc(min(118vw,640px) + 24px)}
-.rh-hero .rh-stage{--w:max(105cqw,168cqh);top:44px;left:min(0px,calc(50cqw - var(--w)*.28))}
+.rh-hero .rh-stage{--w:max(105cqw,168cqh);top:72px;left:min(0px,calc(50cqw - var(--w)*.28))}
 .rh-hero .rh-shade{background:linear-gradient(to top,var(--bg) 2%,rgba(8,9,15,0) 24%),linear-gradient(to bottom,var(--bg) 44px,rgba(8,9,15,0) 150px)}
 .rh-copy{position:relative;z-index:2;padding-inline:1.25rem}
 @media(min-width:1024px){
   .rh-hero{height:clamp(640px,56.25vw,100svh);padding:0}
-  .rh-hero .rh{inset:0;height:auto}
+  .rh-hero .rh{inset:56px 0 0;height:auto}
   .rh-hero .rh-stage{--w:max(100cqw,177.78cqh);left:0;top:calc((100cqh - var(--w)*.5625)*.35)}
   .rh-hero .rh-shade{background:linear-gradient(to top,var(--bg),rgba(8,9,15,0) 13%),linear-gradient(to left,rgba(8,9,15,.62),rgba(8,9,15,0) 58%)}
   .rh-copy{position:absolute;inset-inline-start:max(2rem,calc((100vw - 80rem)/2 + 2rem));top:50%;translate:0 -43%;width:min(47vw,680px);padding:0;pointer-events:none}

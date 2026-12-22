@@ -66,21 +66,28 @@ export function to12h(h: number): { hour12: number; period: "AM" | "PM" } {
   return { hour12, period };
 }
 
+// "17:30" → { clock: "5:30", period: "PM" }; whole hours drop the minutes.
+function toClock(t: string): { clock: string; period: "AM" | "PM" } {
+  const { h, m } = parseTime(t);
+  const { hour12, period } = to12h(h);
+  return { clock: m ? `${hour12}:${String(m).padStart(2, "0")}` : `${hour12}`, period };
+}
+
 export function formatDailyTimeRangeAr(startTime: string, endTime: string): string {
-  const s = to12h(parseTime(startTime).h);
-  const e = to12h(parseTime(endTime).h);
+  const s = toClock(startTime);
+  const e = toClock(endTime);
   const toSuffix = (p: "AM" | "PM") => (p === "PM" ? "مساءً" : "صباحاً");
-  const sH = toArabicDigits(s.hour12);
-  const eH = toArabicDigits(e.hour12);
+  const sH = toArabicDigits(s.clock);
+  const eH = toArabicDigits(e.clock);
   if (s.period === e.period) return `من ${sH} إلى ${eH} ${toSuffix(s.period)}`;
   return `من ${sH} ${toSuffix(s.period)} إلى ${eH} ${toSuffix(e.period)}`;
 }
 
 export function formatMetaTime(startTime: string, endTime: string): string {
-  const s = to12h(parseTime(startTime).h);
-  const e = to12h(parseTime(endTime).h);
-  if (s.period === e.period) return `${s.hour12} — ${e.hour12} ${s.period}`;
-  return `${s.hour12} ${s.period} — ${e.hour12} ${e.period}`;
+  const s = toClock(startTime);
+  const e = toClock(endTime);
+  if (s.period === e.period) return `${s.clock} — ${e.clock} ${s.period}`;
+  return `${s.clock} ${s.period} — ${e.clock} ${e.period}`;
 }
 
 // Token substitution. Placeholder keys are full tokens (e.g. "__TOTAL_HOURS_AR__")

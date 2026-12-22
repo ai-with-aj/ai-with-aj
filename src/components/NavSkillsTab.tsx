@@ -11,6 +11,7 @@ interface NavSkillsTabProps {
 const TABS = [
   { key: "skills", href: "/skills", label: "السكلات" },
   { key: "profile", href: "/abdullatif-algharaballi", label: "عن عبداللطيف الغربللي" },
+  { key: "company", href: "https://ai-fw.replit.app/", label: "شركتنا للدعايات" },
 ] as const;
 
 function Tabs({ active }: NavSkillsTabProps) {
@@ -22,12 +23,13 @@ function Tabs({ active }: NavSkillsTabProps) {
           <Link
             key={t.key}
             href={t.href}
+            {...(t.href.startsWith("http") && { target: "_blank", rel: "noopener" })}
             aria-current={isActive ? "page" : undefined}
             className="inline-flex items-center whitespace-nowrap border-b-2 py-1 text-sm font-bold transition-colors sm:text-[15px]"
             style={{
               color: TAB_BLUE,
               borderColor: isActive ? TAB_BLUE : "transparent",
-                          }}
+            }}
           >
             {t.label}
           </Link>
@@ -40,7 +42,7 @@ function Tabs({ active }: NavSkillsTabProps) {
 // The tabs sit in a slim centered row under the ai.with.aj handle on every screen size.
 export default function NavTabsRow({ active }: NavSkillsTabProps) {
   return (
-    <div className="flex h-10 items-center justify-center gap-8 border-t" style={{ borderColor: "var(--border)" }}>
+    <div className="flex h-10 items-center justify-center gap-4 sm:gap-8 border-t" style={{ borderColor: "var(--border)" }}>
       <Tabs active={active} />
     </div>
   );
