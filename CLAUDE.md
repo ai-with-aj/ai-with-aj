@@ -30,6 +30,7 @@ These decisions override older notes in this file when they conflict.
 20. **About badges approved.** Do not show bracketed mono badge keys like `[A]`, `[B]`, or `[C]` in the About section.
 21. **Nav handle treatment approved.** Keep `ai.with.aj` centered in the top nav on both the hub and course pages. Do not show a green live dot beside it. Use thin rails that start beside the handle: the hub shows the AI Video blue/teal accent on one side and the Bootcamp orange accent on the other; selected course pages let the active course accent fill both rails dynamically. The handle links to Instagram; any course/back navigation sits on the left.
 22. **Course back arrow approved.** The top-nav back-to-courses arrow should point left. Do not rotate it for RTL.
+23. **Robot hero approved (2026-12-22).** The AI Video hero opens with the interactive Robot 330 scene (`src/components/hero/RobotScene.tsx`) as a full-bleed backdrop instead of the poster frame: it follows the pointer and waves at the camera while the pointer moves. For this scene only, this overrides the "no robots", "no parallax" and "no 3D" rules, item 7 and item 13. Everywhere else those rules still stand. Keep it library-free and still under `prefers-reduced-motion`.
 
 ---
 
@@ -81,8 +82,8 @@ Reference: **nostalgianation.net** — we use its DNA (dark + gold, editorial Ar
   - Curriculum cards with oversized gold numerals (01–06).
   - Pricing tier comparison (Early Bird + Standard) with gold border + scarcity line.
   - Booking form → WhatsApp redirect (see §9).
-- **Forbidden**: WebGL heroes, 3D shader fluids, particle explosions, default shadcn slate, purple/blue/pink gradients, pure white text (too cold — use warm off-white), Inter as display, emoji icons, stock illustrations, AI-mascot characters (no robots), autoplaying sound, scroll-hijacking. If it feels like a Vercel template, delete it.
-- **Motion budget**: subtle. Fade-up, text mask reveal, marquee, count-up, cursor glow. NO parallax. NO scroll-pinning. Respect `prefers-reduced-motion`.
+- **Forbidden**: WebGL heroes, 3D shader fluids, particle explosions, default shadcn slate, purple/blue/pink gradients, pure white text (too cold — use warm off-white), Inter as display, emoji icons, stock illustrations, AI-mascot characters (no robots, except the approved AI Video hero scene, §0.23), autoplaying sound, scroll-hijacking. If it feels like a Vercel template, delete it.
+- **Motion budget**: subtle. Fade-up, text mask reveal, marquee, count-up, cursor glow. NO parallax (except the AI Video hero scene, §0.23). NO scroll-pinning. Respect `prefers-reduced-motion`.
 - **Color system** (locked — softened dark palette):
   - `--bg`: `#08090F` (deep space black)
   - `--bg-elevated`: `#10121A` (cards / elevated surfaces)
@@ -118,7 +119,7 @@ The wrapper sets `data-course="<slug>"` and `style={{ "--course-accent": course.
 Section breakdown:
 
 1. **Nav** — brand name + handle on the left. Pulse dot uses `--accent` (brand-level green). Sticky, blurred on scroll.
-2. **Hero** — left column: tag `[ WORKSHOP / KUWAIT / 2026 ]`, massive Arabic headline with one word in `var(--course-accent)`, sub-headline, date/venue text, and two CTAs (primary = scroll to booking, secondary = WhatsApp inquiry). Right column is a landscape poster frame that preserves the full course artwork. Scheduled courses show date/time/venue; TBA courses show date/details TBA and no venue. Do not render a production-signal card.
+2. **Hero** — left column: tag `[ WORKSHOP / KUWAIT / 2026 ]`, massive Arabic headline with one word in `var(--course-accent)`, sub-headline, date/venue text, and two CTAs (primary = scroll to booking, secondary = WhatsApp inquiry). Right column is a landscape poster frame that preserves the full course artwork. Scheduled courses show date/time/venue; TBA courses show date/details TBA and no venue. Do not render a production-signal card. Exception: AI Video uses the robot scene as a full-bleed backdrop with the copy on the right (§0.23).
 3. **Tool marquee** — infinite-scroll strip aggregated from `course.days[].tools`, deduped in first-appearance order.
 4. **Stats + countdown** — count-up stats panel beside a bordered countdown card. If `course.cohort.isTba`, replace the live countdown with a concise "Date to be announced" status card and do not show venue.
 5. **About this course** — section-specific framing. `paragraph1Ar` comes from `course.descriptionAr`; the rest is course-overridable copy.

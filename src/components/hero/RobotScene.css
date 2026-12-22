@@ -1,0 +1,41 @@
+/* Robot 330 hero scene. Layer boxes are % of a 16:9 stage; see RobotScene.tsx. */
+.rh{position:absolute;inset:0;overflow:hidden;container-type:size;background:var(--bg);direction:ltr}
+.rh-stage{--w:max(100cqw,177.78cqh);position:absolute;width:var(--w);height:calc(var(--w)*.5625);left:0;top:calc((100cqh - var(--w)*.5625)*.35);user-select:none;-webkit-user-select:none}
+.rh-stage>*,.rh-robot>*,.rh-head>*{position:absolute}
+.rh img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.rh-plate{inset:-1.2%;will-change:transform}
+.rh-robot{inset:0;transform-origin:28% 88%;will-change:transform}
+.rh-body{left:18.594%;top:39.213%;width:18.906%;height:49.491%;transform-origin:50% 100%;will-change:transform}
+.rh-head{left:14.531%;top:7.870%;width:22.578%;height:37.685%;transform-origin:59.7% 93%;will-change:transform}
+.rh-head>img{inset:0}
+.rh-arm{left:14.661%;top:30.370%;width:5.3125%;height:22.870%;transform-origin:92.5% 92.2%;will-change:transform}
+.rh-arm .rh-palm{position:absolute;max-width:none;left:0.980%;top:-0.202%;width:99.510%;height:100.202%}
+.rh-arm .rh-fist{position:absolute;inset:0}
+/* iris boxes are placed relative to the head box */
+.rh-iris{width:16.609%;height:17.690%;will-change:transform}
+.rh-iris.a{left:30.681%;top:61.426%}
+.rh-iris.b{left:70.704%;top:49.386%}
+.rh-iris::after{content:"";position:absolute;inset:-65%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,70,.55),rgba(255,130,40,.16) 45%,transparent);mix-blend-mode:screen;opacity:var(--glow,.45);pointer-events:none}
+.rh-lamp{left:3%;top:-34%;width:47%;height:84%;background:radial-gradient(closest-side,rgba(110,235,225,.34),rgba(60,160,165,.12) 45%,transparent);mix-blend-mode:screen;opacity:var(--lamp,.5);pointer-events:none}
+.rh-dim{inset:-2%;background:#04070b;opacity:var(--dim,0);pointer-events:none}
+.rh-led{position:absolute;width:1.7%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,160,60,.75),transparent);mix-blend-mode:screen;animation:rh-led 4s steps(1) infinite;pointer-events:none}
+@keyframes rh-led{0%,100%{opacity:.75}38%{opacity:.1}46%{opacity:.75}71%{opacity:.25}78%{opacity:.75}}
+.rh canvas{inset:0;width:100%;height:100%;pointer-events:none}
+.rh-hit{left:14.5%;top:14%;width:23%;height:74%;cursor:pointer;border-radius:24px;-webkit-tap-highlight-color:transparent}
+.rh-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,var(--bg),rgba(8,9,15,0) 13%),linear-gradient(to left,rgba(8,9,15,.62),rgba(8,9,15,0) 58%)}
+
+/* Hero layout around the scene */
+.rh-hero{position:relative;width:100%;overflow:hidden;padding-top:min(118vw,640px);padding-bottom:2.5rem}
+.rh-hero .rh{inset:0 0 auto;height:calc(min(118vw,640px) + 24px)}
+.rh-hero .rh-stage{--w:max(105cqw,168cqh);top:44px;left:min(0px,calc(50cqw - var(--w)*.28))}
+.rh-hero .rh-shade{background:linear-gradient(to top,var(--bg) 2%,rgba(8,9,15,0) 24%),linear-gradient(to bottom,var(--bg) 44px,rgba(8,9,15,0) 150px)}
+.rh-copy{position:relative;z-index:2;padding-inline:1.25rem}
+@media(min-width:1024px){
+  .rh-hero{height:clamp(640px,56.25vw,100svh);padding:0}
+  .rh-hero .rh{inset:0;height:auto}
+  .rh-hero .rh-stage{--w:max(100cqw,177.78cqh);left:0;top:calc((100cqh - var(--w)*.5625)*.35)}
+  .rh-hero .rh-shade{background:linear-gradient(to top,var(--bg),rgba(8,9,15,0) 13%),linear-gradient(to left,rgba(8,9,15,.62),rgba(8,9,15,0) 58%)}
+  .rh-copy{position:absolute;inset-inline-start:max(2rem,calc((100vw - 80rem)/2 + 2rem));top:50%;translate:0 -43%;width:min(47vw,680px);padding:0;pointer-events:none}
+  .rh-copy a{pointer-events:auto}
+}
+@media(prefers-reduced-motion:reduce){.rh-led{animation:none}}

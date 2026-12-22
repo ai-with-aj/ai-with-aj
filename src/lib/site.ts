@@ -394,6 +394,9 @@ function resolveCourse(raw: RawCourse): ResolvedCourse {
 
   // Compose copy: shared default + per-course override + token substitution
   const mergedCopy = deepMerge(sharedCopyData, raw.copyOverrides);
+  // The CMS saves untouched override fields as "". A button must never lose its label.
+  mergedCopy.hero.ctaPrimaryAr ||= sharedCopyData.hero.ctaPrimaryAr;
+  mergedCopy.hero.ctaSecondaryAr ||= sharedCopyData.hero.ctaSecondaryAr;
   const resolvedCopy = substituteDeep(mergedCopy, placeholders) as ResolvedCopy;
   const resolvedFaq = substituteDeep(faqData.faq, placeholders) as FaqItem[];
 

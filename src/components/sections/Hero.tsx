@@ -3,9 +3,14 @@
 import { useState } from "react";
 import type { ResolvedCourse } from "@/lib/site";
 import { buildQuickUrl } from "@/lib/whatsapp";
+import RobotScene from "@/components/hero/RobotScene";
+
+// Courses that open with the interactive robot scene instead of the poster frame.
+const ROBOT_HERO_SLUGS = ["ai-video"];
 
 /**
- * Hero — poster-first layout for course deep-dives.
+ * Hero — poster-first layout for course deep-dives. AI Video uses the
+ * interactive robot scene (RobotScene) as its backdrop instead.
  *
  * Mobile: landscape poster on top, then tag → headline → sub → meta strip → CTAs.
  * Desktop (lg+): two columns. Left has copy + meta + CTAs, right has a
@@ -25,6 +30,112 @@ export default function Hero({ course }: HeroProps) {
     : "#booking";
   const primaryLabel = course.cohort.isTba ? "سجّل اهتمامك" : c.ctaPrimaryAr;
 
+  const robot = ROBOT_HERO_SLUGS.includes(course.slug);
+
+  const copy = (
+    <>
+      <BigDate course={course} />
+
+      <h1
+        className="w-full min-w-0 max-w-full font-arabic-display font-bold leading-[1.1] tracking-tight"
+        style={{
+          color: "var(--fg)",
+          fontSize: robot
+              ? "clamp(1.9rem, 4.1vw, 3.9rem)"
+              : "clamp(1.55rem, 6.8vw, 4.75rem)",
+          overflowWrap: "anywhere",
+          wordBreak: "break-word",
+        }}
+      >
+        <span
+          className="block min-w-0 max-w-full"
+          style={{ overflowWrap: "anywhere", wordBreak: "break-word" }}
+        >
+          {c.headlineLine1Ar}
+        </span>
+        <span
+          className="block min-w-0 max-w-full"
+          style={{
+            color: "var(--course-accent)",
+            overflowWrap: "anywhere",
+            wordBreak: "break-word",
+          }}
+        >
+          {c.headlineLine2PrefixAr}
+          {c.headlineLine2AccentAr}
+        </span>
+      </h1>
+
+      <p
+        className="mx-auto mt-5 max-w-xl text-base sm:mt-6 sm:text-lg lg:mx-0 leading-[1.85]"
+        style={{ color: "var(--fg-muted)" }}
+      >
+        {c.subHeadlineAr}
+      </p>
+
+      {!course.cohort.isTba && course.cohort.venueAr && (
+        <p
+          className="mt-5 text-sm sm:text-base font-medium"
+          style={{ color: "var(--fg-muted)" }}
+        >
+          {course.cohort.venueAr}
+        </p>
+      )}
+
+      <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4 lg:justify-start">
+        <a
+          href={primaryHref}
+          target={course.cohort.isTba ? "_blank" : undefined}
+          rel={course.cohort.isTba ? "noopener noreferrer" : undefined}
+          className="group inline-flex items-center justify-center gap-3 rounded-md px-6 py-4 sm:py-3.5 text-base font-semibold transition-colors min-h-[52px]"
+          style={{
+            background: "var(--whatsapp)",
+            color: "#04140B",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = "var(--whatsapp-hover)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = "var(--whatsapp)";
+          }}
+        >
+          {primaryLabel}
+          <ArrowRtl />
+        </a>
+
+        <a
+          href={buildQuickUrl("hero", "ar", { course })}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 rounded-md border px-6 py-4 sm:py-3.5 text-base transition-colors min-h-[52px]"
+          style={{
+            borderColor: "var(--border)",
+            color: "var(--fg)",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = "var(--course-accent)";
+            e.currentTarget.style.color = "var(--course-accent)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = "var(--border)";
+            e.currentTarget.style.color = "var(--fg)";
+          }}
+        >
+          {c.ctaSecondaryAr}
+        </a>
+      </div>
+    </>
+  );
+
+  if (robot) {
+    return (
+      <section id="top" className="rh-hero">
+        <RobotScene />
+        <div className="rh-copy flex min-w-0 flex-col text-center lg:text-right">{copy}</div>
+      </section>
+    );
+  }
+
   return (
     <section
       id="top"
@@ -43,94 +154,7 @@ export default function Hero({ course }: HeroProps) {
 
           {/* Copy + CTAs */}
           <div className="order-2 lg:order-1 flex min-w-0 flex-col text-center lg:text-right">
-            <BigDate course={course} />
-
-            <h1
-              className="w-full min-w-0 max-w-full font-arabic-display font-bold leading-[1.1] tracking-tight"
-              style={{
-                color: "var(--fg)",
-                fontSize: "clamp(1.55rem, 6.8vw, 4.75rem)",
-                overflowWrap: "anywhere",
-                wordBreak: "break-word",
-              }}
-            >
-              <span
-                className="block min-w-0 max-w-full"
-                style={{ overflowWrap: "anywhere", wordBreak: "break-word" }}
-              >
-                {c.headlineLine1Ar}
-              </span>
-              <span
-                className="block min-w-0 max-w-full"
-                style={{
-                  color: "var(--course-accent)",
-                  overflowWrap: "anywhere",
-                  wordBreak: "break-word",
-                }}
-              >
-                {c.headlineLine2PrefixAr}
-                {c.headlineLine2AccentAr}
-              </span>
-            </h1>
-
-            <p
-              className="mt-5 sm:mt-6 max-w-xl text-base sm:text-lg leading-[1.85]"
-              style={{ color: "var(--fg-muted)" }}
-            >
-              {c.subHeadlineAr}
-            </p>
-
-            {!course.cohort.isTba && course.cohort.venueAr && (
-              <p
-                className="mt-5 text-sm sm:text-base font-medium"
-                style={{ color: "var(--fg-muted)" }}
-              >
-                {course.cohort.venueAr}
-              </p>
-            )}
-
-            <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
-              <a
-                href={primaryHref}
-                target={course.cohort.isTba ? "_blank" : undefined}
-                rel={course.cohort.isTba ? "noopener noreferrer" : undefined}
-                className="group inline-flex items-center justify-center gap-3 rounded-md px-6 py-4 sm:py-3.5 text-base font-semibold transition-colors min-h-[52px]"
-                style={{
-                  background: "var(--whatsapp)",
-                  color: "#04140B",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "var(--whatsapp-hover)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "var(--whatsapp)";
-                }}
-              >
-                {primaryLabel}
-                <ArrowRtl />
-              </a>
-
-              <a
-                href={buildQuickUrl("hero", "ar", { course })}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md border px-6 py-4 sm:py-3.5 text-base transition-colors min-h-[52px]"
-                style={{
-                  borderColor: "var(--border)",
-                  color: "var(--fg)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "var(--course-accent)";
-                  e.currentTarget.style.color = "var(--course-accent)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "var(--border)";
-                  e.currentTarget.style.color = "var(--fg)";
-                }}
-              >
-                {c.ctaSecondaryAr}
-              </a>
-            </div>
+            {copy}
           </div>
         </div>
       </div>
