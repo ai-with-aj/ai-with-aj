@@ -272,7 +272,8 @@ function normalizePublicPath(value: string | undefined): string {
 }
 
 function deepMerge<T>(base: T, overrides: unknown): T {
-  if (overrides === undefined || overrides === null) return base;
+  // The CMS saves untouched fields as "", and blank means "use the shared default".
+  if (overrides === undefined || overrides === null || overrides === "") return base;
   if (
     typeof base !== "object" ||
     base === null ||
@@ -394,9 +395,11 @@ function resolveCourse(raw: RawCourse): ResolvedCourse {
 
   // Compose copy: shared default + per-course override + token substitution
   const mergedCopy = deepMerge(sharedCopyData, raw.copyOverrides);
-  // The CMS saves untouched override fields as "". A button must never lose its label.
-  mergedCopy.hero.ctaPrimaryAr ||= sharedCopyData.hero.ctaPrimaryAr;
-  mergedCopy.hero.ctaSecondaryAr ||= sharedCopyData.hero.ctaSecondaryAr;
+  // The prefix belongs to its accent word: a course with its own accent and a blank prefix wants none.
+  const heroOverride = raw.copyOverrides?.hero as Partial<ResolvedCopy["hero"]> | null | undefined;
+  if (heroOverride?.headlineLine2AccentAr) {
+    mergedCopy.hero.headlineLine2PrefixAr = heroOverride.headlineLine2PrefixAr ?? "";
+  }
   const resolvedCopy = substituteDeep(mergedCopy, placeholders) as ResolvedCopy;
   const resolvedFaq = substituteDeep(faqData.faq, placeholders) as FaqItem[];
 
