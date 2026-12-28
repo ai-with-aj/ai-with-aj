@@ -79,6 +79,7 @@ export interface ResolvedTier {
   featuresAr: string[];
   featuresEn: string[];
   price: number;
+  oldPrice?: number;
   soldOut: boolean;
 }
 
@@ -195,6 +196,7 @@ interface RawTier {
   id: string;
   isHighlighted: boolean;
   price: number;
+  oldPrice?: number;
   soldOut: boolean;
   nameAr: string;
   nameEn: string;

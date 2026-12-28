@@ -382,6 +382,15 @@ function TierOption({
         >
           {tier.currency}
         </span>
+        {tier.oldPrice ? (
+          <s
+            className="ms-3 font-arabic-display text-2xl sm:text-3xl font-semibold tabular-nums decoration-2"
+            style={{ color: "var(--fg-muted)" }}
+          >
+            <span className="sr-only">السعر القديم </span>
+            {tier.oldPrice}
+          </s>
+        ) : null}
       </div>
 
       <ul className="space-y-2 mt-1">

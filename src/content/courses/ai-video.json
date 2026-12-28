@@ -60,7 +60,8 @@
       {
         "id": "early-bird",
         "isHighlighted": true,
-        "price": 88,
+        "price": 99,
+        "oldPrice": 150,
         "soldOut": false,
         "nameAr": "دوراتنــــا في 2027",
         "nameEn": "Early Access",
