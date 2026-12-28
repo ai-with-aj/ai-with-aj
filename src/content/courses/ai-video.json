@@ -76,28 +76,6 @@
           "Accredited completion certificate",
           "Private WhatsApp community"
         ]
-      },
-      {
-        "id": "standard",
-        "isHighlighted": false,
-        "price": 150,
-        "soldOut": false,
-        "nameAr": "السعر الأساسي",
-        "nameEn": "Standard",
-        "featuresAr": [
-          "حضور الورشة الكاملة (__TOTAL_HOURS_AR__ ساعات)",
-          "دليل PDF شامل بكل الأدوات",
-          "شهادة إتمام معتمدة",
-          "وصول لمجموعة واتساب خاصة",
-          "جلسة أسئلة وأجوبة خاصة"
-        ],
-        "featuresEn": [
-          "Full __TOTAL_HOURS_EN__-hour workshop access",
-          "Comprehensive PDF guide (all tools)",
-          "Accredited completion certificate",
-          "Private WhatsApp community",
-          "Exclusive Q&A session"
-        ]
       }
     ]
   },

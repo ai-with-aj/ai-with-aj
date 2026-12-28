@@ -106,7 +106,11 @@ function ScheduledBooking({ course }: BookingProps) {
       </div>
 
       {/* Tier comparison cards */}
-      <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 mb-6 sm:mb-8">
+      <div
+        className={`grid gap-4 sm:gap-5 mb-6 sm:mb-8 ${
+          course.tiers.length > 1 ? "sm:grid-cols-2" : ""
+        }`}
+      >
         {course.tiers.map((t) => (
           <TierOption
             key={t.id}
