@@ -30,6 +30,25 @@
       "size": "0.9 MB",
       "credit": "pbakaus · Apache 2.0",
       "download": "/skills/impeccable.zip"
+    },
+    {
+      "id": "papercraft",
+      "nameEn": "Papercraft",
+      "nameAr": "عالم من ورق مقصوص",
+      "descriptionAr": "يخلي Claude يبني مشاهد وفيديوهات وصفحات ويب وألعاب بستايل الكتاب المجسّم: ورق مقصوص يوقف من الصفحة، بظلال ناعمة وحركة هادية، لأي موضوع تختاره.",
+      "version": "0.8.1",
+      "size": "18.2 MB",
+      "credit": "xikhar · MIT",
+      "download": "/skills/papercraft.zip"
+    },
+    {
+      "id": "vox-explainer",
+      "nameEn": "Vox Explainer",
+      "nameAr": "فيديو شرح بستايل Vox",
+      "descriptionAr": "يسوي فيديو شرح وثائقي قصير من 30 إلى 60 ثانية بالكود: ورق ممزق، خطوط عريضة، وحركة متقطعة. يبدأ بسؤال ومعلومات لها مصادر، وبعدها السكربت واللقطات.",
+      "size": "4 KB",
+      "credit": "Charlie Hills · MIT",
+      "download": "/skills/vox-explainer.zip"
     }
   ]
 }

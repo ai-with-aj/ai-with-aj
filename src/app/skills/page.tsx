@@ -63,7 +63,7 @@ export default function SkillsPage() {
                 style={{ color: "var(--fg-muted)" }}
                 dir="ltr"
               >
-                v{s.version} · ZIP · {s.size} · {s.credit}
+                {s.version ? `v${s.version} · ` : ""}ZIP · {s.size} · {s.credit}
               </p>
               <a
                 href={s.download}
