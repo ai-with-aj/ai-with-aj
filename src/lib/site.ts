@@ -50,11 +50,18 @@ export interface ResolvedDay {
   toolNames: string[];
 }
 
+/** What the student does with one app that day. */
+export interface DayApp {
+  name: string;
+  pointsAr: string[];
+}
+
 export interface CurriculumDay {
   index: string;
   titleAr: string;
   bodyAr: string;
   toolNames: string[];
+  apps: DayApp[];
 }
 
 export interface CurriculumBonus {
@@ -190,6 +197,7 @@ interface RawDay {
   startTime: string;
   endTime: string;
   tools: string[];
+  apps?: DayApp[];
 }
 
 interface RawTier {
@@ -449,6 +457,7 @@ function resolveCourse(raw: RawCourse): ResolvedCourse {
     titleAr: d.titleAr,
     bodyAr: d.bodyAr,
     toolNames: d.tools,
+    apps: d.apps ?? [],
   }));
 
   const curriculumBonus: CurriculumBonus[] = raw.curriculumBonus.map((b, i) => ({

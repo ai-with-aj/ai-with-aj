@@ -6,6 +6,7 @@ import type {
   ResolvedCourse,
 } from "@/lib/site";
 import Reveal from "@/components/motion/Reveal";
+import { toolIcon } from "@/lib/toolIcons";
 
 interface CurriculumProps {
   course: ResolvedCourse;
@@ -91,6 +92,14 @@ function CardShell({
   );
 }
 
+/** Decorative: the app name is always written next to it. */
+function ToolIcon({ name, className }: { name: string; className: string }) {
+  const src = toolIcon(name);
+  if (!src) return null;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" className={`${className} w-auto shrink-0`} />;
+}
+
 function DayCard({
   item,
   cardBorder,
@@ -100,6 +109,11 @@ function DayCard({
   cardBorder: string;
   toolBorder: string;
 }) {
+  // Apps with their own block already show their name and icon there.
+  const chips = item.toolNames.filter(
+    (tn) => !item.apps.some((app) => app.name === tn)
+  );
+
   return (
     <CardShell borderColor={cardBorder}>
       <div>
@@ -115,24 +129,48 @@ function DayCard({
         >
           {item.titleAr}
         </h3>
-        <p
-          className="mt-3 text-sm leading-relaxed"
-          style={{ color: "var(--fg-muted)" }}
-        >
-          {item.bodyAr}
-        </p>
+        {item.bodyAr && (
+          <p
+            className="mt-3 text-sm leading-relaxed"
+            style={{ color: "var(--fg-muted)" }}
+          >
+            {item.bodyAr}
+          </p>
+        )}
 
-        {item.toolNames.length > 0 && (
-          <div className="mt-5 flex flex-wrap gap-1.5">
-            {item.toolNames.map((tn) => (
+        {item.apps.map((app) => (
+          <div key={app.name} className="mt-5">
+            <h4
+              className="flex items-center gap-2.5 text-sm font-semibold"
+              style={{ color: "var(--fg)" }}
+            >
+              <ToolIcon name={app.name} className="h-6" />
+              <span dir="ltr">{app.name}</span>
+            </h4>
+            <ul
+              className="mt-2 list-disc ps-4 text-sm leading-relaxed"
+              style={{ color: "var(--fg-muted)" }}
+            >
+              {app.pointsAr.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        {chips.length > 0 && (
+          <div className="mt-6 flex flex-wrap gap-1.5">
+            {chips.map((tn) => (
               <span
                 key={tn}
-                className="font-mono text-[10px] tracking-wider uppercase px-2 py-1 border"
+                dir="ltr"
+                className="flex items-center gap-2 border px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider"
                 style={{
                   borderColor: toolBorder,
                   color: "var(--fg-muted)",
                 }}
               >
+                <ToolIcon name={tn} className="h-4" />
                 {tn}
               </span>
             ))}

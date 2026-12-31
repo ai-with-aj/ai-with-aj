@@ -121,7 +121,7 @@ collections:
         hint: "Each entry becomes a curriculum card. Start/end times are summed automatically into the total training hours. Tools are collected into the moving tools strip."
         fields:
           - { name: titleAr,  label: "Day card title (Arabic)",       widget: string, hint: "Example: اليوم الأول · أساسيات Replit" }
-          - { name: bodyAr,   label: "Day card description (Arabic)", widget: text, hint: "What the student does or learns that day. Avoid long paragraphs." }
+          - { name: bodyAr,   label: "Day card description (Arabic)", widget: text, required: false, hint: "What the student does or learns that day. Avoid long paragraphs." }
           - { name: startTime, label: "Day start time (24-hour)", widget: string, pattern: ['^\d{2}:\d{2}$', "Use 24-hour format, e.g. 17:00"], hint: "Use 24-hour time only, for example 17:00." }
           - { name: endTime,   label: "Day end time (24-hour)",   widget: string, pattern: ['^\d{2}:\d{2}$', "Use 24-hour format, e.g. 20:00"], hint: "Used to calculate total training hours." }
           - name: tools
@@ -129,6 +129,18 @@ collections:
             widget: list
             field: { name: name, label: "Tool name", widget: string }
             hint: "One tool per entry. These auto-populate the tool marquee at the top of the page."
+          - name: apps
+            label: "Topics grouped by app (optional)"
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            hint: "Shows each app with its icon and its own bullet points on the day card. Also add the app to 'Tools taught this day'."
+            fields:
+              - { name: name, label: "App name", widget: string }
+              - name: pointsAr
+                label: "Bullet points (Arabic)"
+                widget: list
+                field: { name: point, label: "Point", widget: string }
       - name: pricing
         label: "Pricing cards"
         widget: object
