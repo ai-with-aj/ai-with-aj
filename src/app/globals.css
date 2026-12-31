@@ -193,3 +193,48 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+/* Red neon tube around the skills nav tab, flickering like a real sign.
+   Requested by Abdullatif (2026-12-31). Only the frame flickers, never the label,
+   and it stays under 3 flashes per second (WCAG 2.3.1). */
+.neon-frame {
+  position: relative;
+}
+.neon-frame::before,
+.neon-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  pointer-events: none;
+}
+/* The unlit tube, visible while the light is off. */
+.neon-frame::before {
+  border: 2px solid rgba(255, 45, 45, 0.28);
+}
+/* The light itself. */
+.neon-frame::after {
+  border: 2px solid #ff4a4a;
+  box-shadow:
+    0 0 4px #ff2d2d,
+    0 0 12px rgba(255, 45, 45, 0.75),
+    inset 0 0 4px #ff2d2d,
+    inset 0 0 10px rgba(255, 45, 45, 0.4);
+  animation: neon-flicker 4s linear infinite;
+}
+@keyframes neon-flicker {
+  0%, 9% { opacity: 1; }
+  10%, 13% { opacity: 0.1; }
+  14%, 21% { opacity: 1; }
+  22%, 27% { opacity: 0; }
+  28%, 58% { opacity: 1; }
+  59%, 75% { opacity: 0; }
+  76%, 80% { opacity: 0.7; }
+  81%, 85% { opacity: 0.1; }
+  86%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon-frame::after {
+    animation: none;
+  }
+}

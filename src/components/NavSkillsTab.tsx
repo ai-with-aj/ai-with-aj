@@ -19,13 +19,16 @@ function Tabs({ active }: NavSkillsTabProps) {
     <>
       {TABS.map((t) => {
         const isActive = active === t.key;
+        const isSkills = t.key === "skills";
         return (
           <Link
             key={t.key}
             href={t.href}
             {...(t.href.startsWith("http") && { target: "_blank", rel: "noopener" })}
             aria-current={isActive ? "page" : undefined}
-            className="inline-flex items-center whitespace-nowrap border-b-2 py-1 text-sm font-bold transition-colors sm:text-[15px]"
+            className={`inline-flex items-center whitespace-nowrap text-sm font-bold transition-colors sm:text-[15px] ${
+              isSkills ? "neon-frame px-3 py-1" : "border-b-2 py-1"
+            }`}
             style={{
               color: TAB_BLUE,
               borderColor: isActive ? TAB_BLUE : "transparent",
