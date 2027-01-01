@@ -16,18 +16,11 @@
 .rh-pose.tired i{display:none}
 .rh img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
 .rh-plate{inset:-1.2%;will-change:transform}
-.rh-robot{inset:0;transform-origin:28% 88%;will-change:transform}
-.rh-body{left:18.594%;top:39.213%;width:18.906%;height:49.491%;transform-origin:50% 100%;will-change:transform}
-.rh-head{left:14.531%;top:7.870%;width:22.578%;height:37.685%;transform-origin:59.7% 93%;will-change:transform}
+.rh-robot{inset:0}
+.rh-body{left:18.594%;top:39.213%;width:18.906%;height:49.491%}
+.rh-head{left:14.531%;top:7.870%;width:22.578%;height:37.685%}
 .rh-head>img{inset:0}
-.rh-arm{left:14.661%;top:30.370%;width:5.3125%;height:22.870%;transform-origin:92.5% 92.2%;will-change:transform}
-.rh-arm>*,.rh-hand>*{position:absolute;inset:0}
-/* the first copy only fills the cuff behind the moving hand */
-.rh-arm>img:first-child{clip-path:polygon(0 34%,22% 38%,62% 40%,100% 44%,100% 100%,0 100%)}
-.rh-sleeve{clip-path:polygon(0 34%,9% 35.2%,20% 40%,31% 45%,37% 49.5%,50% 52%,60% 51.5%,67% 49%,68% 46.5%,61% 43.3%,66% 43%,100% 50%,100% 100%,0 100%)}
-.rh-hand{transform-origin:44% 46%;will-change:transform}
-.rh-hand>img:first-child{clip-path:polygon(0 15%,36% 15%,41% 18%,50% 18%,53% 15.5%,100% 15.5%,100% 42%,62% 43%,62% 49%,55% 51%,38% 49%,22% 41%,22% 37%,0 30%)}
-.rh-hand .rh-finger{clip-path:polygon(30% 0,100% 0,100% 15.5%,53% 15.5%,50% 19%,40% 19%,34% 15%);transform-origin:43.5% 16.5%;will-change:transform}
+.rh-arm{left:14.661%;top:30.370%;width:5.3125%;height:22.870%}
 /* iris boxes are placed relative to the head box */
 .rh-iris{width:16.609%;height:17.690%;will-change:transform}
 .rh-iris.a{left:30.681%;top:61.426%}
